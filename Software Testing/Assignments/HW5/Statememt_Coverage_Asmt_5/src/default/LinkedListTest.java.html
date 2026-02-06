@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>LinkedListTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">Statememt Coverage Asmt 5 (Nov 5, 2022 9:32:04 AM)</a> &gt; <a href="../../index.html" class="el_group">Statememt Coverage Asmt 5</a> &gt; <a href="../index.html" class="el_bundle">src</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">LinkedListTest.java</span></div><h1>LinkedListTest.java</h1><pre class="source lang-java linenums">import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+<span class="nc" id="L5">class LinkedListTest {</span>
+	
+
+	@Test
+	//size of linked list
+	void sizeTest() {
+<span class="nc" id="L11">		LinkedList&lt;Integer&gt; Obj = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L12">		int s =Obj.size();</span>
+<span class="nc" id="L13">		assertEquals(0, s);</span>
+<span class="nc" id="L14">	}</span>
+	
+	
+	
+	@Test
+	void getFirstTest() {
+<span class="nc" id="L20">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L21">		list.add(1);</span>
+<span class="nc" id="L22">		list.add(2);</span>
+<span class="nc" id="L23">			int first =list.getFirst();</span>
+<span class="nc" id="L24">			assertEquals(1, first);</span>
+		
+		
+<span class="nc" id="L27">	}</span>
+	
+	@Test
+	void getFirstExceptionTest() {
+<span class="nc" id="L31">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+		try {
+<span class="nc" id="L33">			 list.getFirst();</span>
+<span class="nc" id="L34">		}</span>
+<span class="nc" id="L35">		catch(java.util.NoSuchElementException e){</span>
+<span class="nc" id="L36">			assertTrue(true);</span>
+		}
+		
+		
+<span class="nc" id="L40">	}</span>
+	
+	@Test
+	void getLastTest() {
+<span class="nc" id="L44">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L45">		list.add(1);</span>
+<span class="nc" id="L46">		list.add(2);</span>
+<span class="nc" id="L47">		list.add(3);</span>
+<span class="nc" id="L48">			int last =list.getLast();</span>
+<span class="nc" id="L49">			assertEquals(3, last);</span>
+		
+		
+<span class="nc" id="L52">	}</span>
+	
+	@Test
+	void getLastExceptionTest() {
+<span class="nc" id="L56">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+		try {
+<span class="nc" id="L58">			list.getLast();</span>
+<span class="nc" id="L59">		}</span>
+<span class="nc" id="L60">		catch(java.util.NoSuchElementException e){</span>
+<span class="nc" id="L61">			assertTrue(true);</span>
+		}
+		
+		
+<span class="nc" id="L65">	}</span>
+	
+	@Test
+	void removeFirstTest() {
+<span class="nc" id="L69">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L70">		list.add(1);</span>
+<span class="nc" id="L71">		list.add(2);</span>
+<span class="nc" id="L72">		list.add(3);</span>
+<span class="nc" id="L73">		int remove =list.removeFirst();</span>
+<span class="nc" id="L74">		assertEquals(1, remove);</span>
+<span class="nc" id="L75">	}</span>
+	
+	@Test
+	void removeLastTest() {
+<span class="nc" id="L79">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L80">		list.add(1);</span>
+<span class="nc" id="L81">		list.add(2);</span>
+<span class="nc" id="L82">		list.add(3);</span>
+<span class="nc" id="L83">		int remove1 =list.removeLast();</span>
+<span class="nc" id="L84">		assertEquals(3, remove1);</span>
+<span class="nc" id="L85">	}</span>
+	
+	@Test
+	void peekTest() {
+<span class="nc" id="L89">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L90">		list.add(1);</span>
+<span class="nc" id="L91">		list.add(2);</span>
+<span class="nc" id="L92">		list.add(3);</span>
+<span class="nc" id="L93">		assertEquals(1, list.peek());</span>
+<span class="nc" id="L94">		System.out.println(list.size());</span>
+<span class="nc" id="L95">	}</span>
+	
+	@Test
+	void peekSizeIsZeroTest() {
+<span class="nc" id="L99">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L100">	 assertEquals(null, list.peek());</span>
+<span class="nc" id="L101">	}</span>
+	
+	@Test
+	void elementTest() {
+<span class="nc" id="L105">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L106">		list.add(1);</span>
+<span class="nc" id="L107">		list.add(2);</span>
+<span class="nc" id="L108">		list.add(3);</span>
+<span class="nc" id="L109">		assertEquals(1, list.element());</span>
+<span class="nc" id="L110">	}</span>
+	
+	@Test
+	void pollTest() {
+<span class="nc" id="L114">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L115">		list.add(1);</span>
+<span class="nc" id="L116">		list.add(2);</span>
+<span class="nc" id="L117">		list.add(3);</span>
+<span class="nc" id="L118">		assertEquals(1, list.poll());</span>
+<span class="nc" id="L119">		System.out.println(list.size());</span>
+<span class="nc" id="L120">	}</span>
+	@Test
+	void pollSizeIsZeroTest() {
+<span class="nc" id="L123">		LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L124">	 assertEquals(null, list.poll());</span>
+<span class="nc" id="L125">	}</span>
+	
+	
+@Test
+void removeTest() {
+<span class="nc" id="L130">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L131">	list.add(1);</span>
+<span class="nc" id="L132">	list.add(2);</span>
+<span class="nc" id="L133">	list.add(3);</span>
+<span class="nc" id="L134">	assertEquals(1, list.remove());</span>
+<span class="nc" id="L135">}</span>
+
+
+
+@Test
+void removeExceptionTest() {
+<span class="nc" id="L141">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+	try {
+<span class="nc" id="L143">		list.remove();</span>
+<span class="nc" id="L144">	}</span>
+<span class="nc" id="L145">	catch(java.util.NoSuchElementException e){</span>
+<span class="nc" id="L146">		assertTrue(true);</span>
+	}
+	
+	
+<span class="nc" id="L150">}</span>
+
+@Test
+void peekFirstTest() {
+<span class="nc" id="L154">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L155">	list.add(1);</span>
+<span class="nc" id="L156">	list.add(2);</span>
+<span class="nc" id="L157">	list.add(3);</span>
+<span class="nc" id="L158">	assertEquals(1, list.peekFirst());</span>
+	
+<span class="nc" id="L160">}</span>
+@Test
+void peekFirstSizeIsZeroTest() {
+<span class="nc" id="L163">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L164"> assertEquals(null, list.peekFirst());</span>
+<span class="nc" id="L165">}</span>
+
+
+@Test
+void peekLastTest() {
+<span class="nc" id="L170">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L171">	list.add(1);</span>
+<span class="nc" id="L172">	list.add(2);</span>
+<span class="nc" id="L173">	list.add(3);</span>
+<span class="nc" id="L174">	assertEquals(3, list.peekLast());</span>
+	
+<span class="nc" id="L176">}</span>
+@Test
+void peekLastSizeIsZeroTest() {
+<span class="nc" id="L179">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L180"> assertEquals(null, list.peekLast());</span>
+<span class="nc" id="L181">}</span>
+
+
+@Test
+void pollFirstTest() {
+<span class="nc" id="L186">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L187">	list.add(1);</span>
+<span class="nc" id="L188">	list.add(2);</span>
+<span class="nc" id="L189">	list.add(3);</span>
+<span class="nc" id="L190">	assertEquals(1, list.pollFirst());</span>
+<span class="nc" id="L191">	System.out.println(list.size());</span>
+<span class="nc" id="L192">}</span>
+@Test
+void pollFirstSizeIsZeroTest() {
+<span class="nc" id="L195">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L196"> assertEquals(null, list.pollFirst());</span>
+<span class="nc" id="L197">}</span>
+@Test
+void pollLastTest() {
+<span class="nc" id="L200">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L201">	list.add(1);</span>
+<span class="nc" id="L202">	list.add(2);</span>
+<span class="nc" id="L203">	list.add(3);</span>
+<span class="nc" id="L204">	assertEquals(3, list.pollLast());</span>
+<span class="nc" id="L205">	System.out.println(list.size());</span>
+<span class="nc" id="L206">}</span>
+@Test
+void pollLastSizeIsZeroTest() {
+<span class="nc" id="L209">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L210"> assertEquals(null, list.pollLast());</span>
+<span class="nc" id="L211">}</span>
+
+
+@Test
+void addFirstTest() {
+<span class="nc" id="L216">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L217">	list.add(1);</span>
+<span class="nc" id="L218">	list.add(2);</span>
+<span class="nc" id="L219">	list.add(3);</span>
+<span class="nc" id="L220">	list.addFirst(4);</span>
+<span class="nc" id="L221">	assertEquals(4, list.getFirst());</span>
+<span class="nc" id="L222">}</span>
+
+@Test
+void addLastTest() {
+<span class="nc" id="L226">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L227">	list.add(1);</span>
+<span class="nc" id="L228">	list.add(2);</span>
+<span class="nc" id="L229">	list.add(3);</span>
+<span class="nc" id="L230">	list.addLast(4);</span>
+<span class="nc" id="L231">	assertEquals(4, list.getLast());</span>
+<span class="nc" id="L232">}</span>
+
+@Test
+void containsTest() {
+<span class="nc" id="L236">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L237">	list.add(1);</span>
+<span class="nc" id="L238">	list.add(2);</span>
+<span class="nc" id="L239">	list.add(3);</span>
+<span class="nc" id="L240">	assertEquals(true, list.contains(3));</span>
+<span class="nc" id="L241">	assertEquals(false, list.contains(4));</span>
+	
+<span class="nc" id="L243">}</span>
+
+@Test
+void getTest() {
+<span class="nc" id="L247">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L248">	list.add(1);</span>
+<span class="nc" id="L249">	list.add(2);</span>
+<span class="nc" id="L250">	list.add(3);</span>
+<span class="nc" id="L251">	assertEquals(3, list.get(2));</span>
+<span class="nc" id="L252">}</span>
+
+@Test
+void removeElementTest() {
+<span class="nc" id="L256">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L257">	list.add(1);</span>
+<span class="nc" id="L258">	list.add(2);</span>
+<span class="nc" id="L259">	list.add(3);</span>
+<span class="nc" id="L260">int e = list.remove(0);</span>
+<span class="nc" id="L261">assertEquals(1, e);</span>
+<span class="nc" id="L262">}</span>
+
+@Test
+void pushTest() {
+<span class="nc" id="L266">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L267">	list.add(1);</span>
+<span class="nc" id="L268">	list.add(2);</span>
+<span class="nc" id="L269">	list.add(3);</span>
+<span class="nc" id="L270">list.push(4);</span>
+<span class="nc" id="L271">assertEquals(4, list.getFirst());</span>
+<span class="nc" id="L272">}</span>
+	
+@Test
+void popTest() {
+<span class="nc" id="L276">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L277">	list.add(1);</span>
+<span class="nc" id="L278">	list.add(2);</span>
+<span class="nc" id="L279">	list.add(3);</span>
+
+<span class="nc" id="L281">assertEquals(1, list.pop());</span>
+<span class="nc" id="L282">}</span>
+
+@Test
+void removeFirstOccurrenceTest() {
+<span class="nc" id="L286">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L287">	list.add(1);</span>
+<span class="nc" id="L288">	list.add(2);</span>
+<span class="nc" id="L289">	list.add(3);</span>
+<span class="nc" id="L290">	list.add(3);</span>
+<span class="nc" id="L291">	list.add(3);</span>
+
+<span class="nc" id="L293">assertEquals(true, list.removeFirstOccurrence(3));</span>
+<span class="nc" id="L294">}</span>
+
+@Test
+void removeObjectTest() {
+<span class="nc" id="L298">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L299">	list.add(1);</span>
+<span class="nc" id="L300">	list.add(2);</span>
+<span class="nc" id="L301">	list.add(2);</span>
+<span class="nc" id="L302">	list.add(2);</span>
+<span class="nc" id="L303">	list.add(3);</span>
+		
+<span class="nc" id="L305">assertEquals(true, list.remove(list.get(3)));</span>
+<span class="nc" id="L306">assertEquals(true, list.remove(list.get(2)));</span>
+<span class="nc" id="L307">assertEquals(false, list.remove(null));</span>
+
+
+<span class="nc" id="L310">list.add(null);</span>
+<span class="nc" id="L311">assertEquals(true, list.remove(null));</span>
+
+
+<span class="nc" id="L314">}</span>
+
+@Test
+void addAllTest() {
+<span class="nc" id="L318">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L319">	list1.add(1);</span>
+<span class="nc" id="L320">	list1.add(2);</span>
+<span class="nc" id="L321">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L322">	list2.add(3);</span>
+<span class="nc" id="L323">	list2.add(4);	</span>
+
+<span class="nc" id="L325">assertEquals(true, list1.addAll(list2));</span>
+<span class="nc" id="L326">}</span>
+
+@Test
+void addAllTestError() {
+<span class="nc" id="L330">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L331">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+
+<span class="nc" id="L333">assertEquals(false, list1.addAll(0,list2));</span>
+<span class="nc" id="L334">}	</span>
+	
+
+
+@Test
+void clearTest() {
+<span class="nc" id="L340">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L341">	list1.add(1);</span>
+<span class="nc" id="L342">	list1.add(2);</span>
+<span class="nc" id="L343">	list1.clear();</span>
+<span class="nc" id="L344">	int size = list1.size();</span>
+<span class="nc" id="L345">	assertEquals(0, size);</span>
+<span class="nc" id="L346">}</span>
+
+@Test
+void toArrayTest() {
+<span class="nc" id="L350">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L351">	list.add(1);</span>
+<span class="nc" id="L352">	list.add(2);</span>
+	
+<span class="nc" id="L354">	Integer[] arr2= new Integer[list.size()];</span>
+	
+<span class="nc" id="L356">	Object[] arr = list.toArray(arr2);</span>
+	
+<span class="nc" id="L358">	System.arraycopy(arr, 0, arr2, 0, arr.length);</span>
+<span class="nc" id="L359">	assertEquals(list.get(0), arr2[0]);</span>
+	
+<span class="nc" id="L361">}</span>
+
+@Test
+void toArrayTestUnequalLengths() {
+<span class="nc" id="L365">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L366">	list.add(1);</span>
+<span class="nc" id="L367">	list.add(2);</span>
+<span class="nc" id="L368">	list.add(3);</span>
+<span class="nc" id="L369">	list.add(4);</span>
+<span class="nc" id="L370">	list.add(5);</span>
+	
+<span class="nc" id="L372">	Integer[] arr2= new Integer[list.size()-2];</span>
+<span class="nc" id="L373">	Integer[] arr3= new Integer[list.size()+2];</span>
+	
+<span class="nc" id="L375">	Object[] arrRes = list.toArray(arr2);</span>
+<span class="nc" id="L376">	Object[] arrRes2 = list.toArray(arr3);</span>
+	
+
+<span class="nc" id="L379">	System.arraycopy(arrRes2, 0, arr3, 0, list.size());</span>
+<span class="nc" id="L380">	assertEquals(list.get(0), arr3[0]);</span>
+	
+<span class="nc" id="L382">}</span>
+
+
+@Test
+void setTest() {
+<span class="nc" id="L387">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L388">	list1.add(1);</span>
+<span class="nc" id="L389">	list1.add(2);</span>
+<span class="nc" id="L390">	int oldval = list1.get(1);</span>
+<span class="nc" id="L391">list1.set(1, 3);</span>
+<span class="nc" id="L392">assertEquals(2, oldval);</span>
+
+<span class="nc" id="L394">}</span>
+
+
+@Test
+void addTest() {
+<span class="nc" id="L399">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L400">	list1.add(1);</span>
+<span class="nc" id="L401">	list1.add(2);</span>
+<span class="nc" id="L402">	list1.add(3);</span>
+<span class="nc" id="L403">	list1.add(4);</span>
+<span class="nc" id="L404">	list1.add(2, 5);</span>
+<span class="nc" id="L405">assertEquals(5, list1.get(2));</span>
+
+<span class="nc" id="L407">LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L408">list2.add(0, 5);</span>
+<span class="nc" id="L409">assertEquals(5, list2.get(0));</span>
+
+<span class="nc" id="L411">}</span>
+
+
+@Test
+void removeLastOccurrenceTest() {
+<span class="nc" id="L416">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L417">	list.add(1);</span>
+<span class="nc" id="L418">	list.add(3);</span>
+<span class="nc" id="L419">	list.add(3);</span>
+<span class="nc" id="L420">	list.add(null);</span>
+<span class="nc" id="L421">	list.add(null);</span>
+<span class="nc" id="L422">	list.add(1);</span>
+<span class="nc" id="L423">	list.add(1);</span>
+	
+<span class="nc" id="L425">	boolean remove =list.removeLastOccurrence(3);</span>
+<span class="nc" id="L426">	boolean remove1 =list.removeLastOccurrence(null);</span>
+<span class="nc" id="L427">	boolean remove2 =list.removeLastOccurrence(4);</span>
+	
+<span class="nc" id="L429">	assertEquals(true, remove);</span>
+<span class="nc" id="L430">	assertEquals(true, remove1);</span>
+<span class="nc" id="L431">	assertEquals(false, remove2);</span>
+	
+<span class="nc" id="L433">	LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L434">	boolean remove3 =list1.removeLastOccurrence(null);</span>
+<span class="nc" id="L435">	assertEquals(false, remove3);</span>
+<span class="nc" id="L436">}</span>
+
+
+
+@Test
+void indexOfTest() {
+<span class="nc" id="L442">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L443">	list.add(1);</span>
+<span class="nc" id="L444">	list.add(2);</span>
+<span class="nc" id="L445">	list.add(2);</span>
+<span class="nc" id="L446">	list.add(2);</span>
+	
+	
+<span class="nc" id="L449">	list.add(null);</span>
+<span class="nc" id="L450">	list.add(5);</span>
+	
+<span class="nc" id="L452">	list.add(null);</span>
+<span class="nc" id="L453">	list.add(null);</span>
+	
+<span class="nc" id="L455">		int index = list.indexOf(2);</span>
+<span class="nc" id="L456">		assertEquals(1, index);</span>
+<span class="nc" id="L457">		int index1 = list.indexOf(3);</span>
+<span class="nc" id="L458">		assertEquals(-1, index1);</span>
+<span class="nc" id="L459">		int index2 = list.indexOf(null);</span>
+<span class="nc" id="L460">		assertEquals(4, index2);</span>
+<span class="nc" id="L461">		int index3 = list.indexOf(null);</span>
+<span class="nc" id="L462">		assertEquals(4, index3);</span>
+<span class="nc" id="L463">		int index4 = list.indexOf(null);</span>
+<span class="nc" id="L464">		assertEquals(4, index4);</span>
+		
+<span class="nc" id="L466">		LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L467">		int index5 = list1.indexOf(null);</span>
+<span class="nc" id="L468">		assertEquals(-1, index5);</span>
+	
+<span class="nc" id="L470">}</span>
+
+@Test
+void lastIndexOfTest() {
+<span class="nc" id="L474">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L475">	list.add(null);</span>
+<span class="nc" id="L476">	list.add(1);</span>
+<span class="nc" id="L477">	list.add(2);</span>
+<span class="nc" id="L478">	list.add(2);</span>
+<span class="nc" id="L479">	list.add(2);</span>
+<span class="nc" id="L480">	list.add(null);</span>
+<span class="nc" id="L481">	list.add(null);</span>
+<span class="nc" id="L482">	list.add(6);</span>
+
+
+	
+<span class="nc" id="L486">		int index = list.lastIndexOf(2);</span>
+<span class="nc" id="L487">		assertEquals(4, index);</span>
+<span class="nc" id="L488">		int index1 = list.lastIndexOf(3);</span>
+<span class="nc" id="L489">		assertEquals(-1, index1);</span>
+<span class="nc" id="L490">		int index2 = list.lastIndexOf(null);</span>
+<span class="nc" id="L491">		assertEquals(6, index2);</span>
+	
+<span class="nc" id="L493">		LinkedList&lt;Integer&gt; list1 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L494">		int index3 = list1.lastIndexOf(null);</span>
+<span class="nc" id="L495">		assertEquals(-1, index3);</span>
+<span class="nc" id="L496">}</span>
+
+@Test
+void offerTest() {
+<span class="nc" id="L500">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L501">	list.add(1);</span>
+<span class="nc" id="L502">	list.add(2);</span>
+<span class="nc" id="L503">	list.offer(3);</span>
+<span class="nc" id="L504">	assertEquals(3, list.getLast());</span>
+<span class="nc" id="L505">}</span>
+
+@Test
+void offerFirstTest() {
+<span class="nc" id="L509">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L510">	list.add(1);</span>
+<span class="nc" id="L511">	list.add(2);</span>
+<span class="nc" id="L512">	list.offerFirst(3);</span>
+<span class="nc" id="L513">	assertEquals(3, list.getFirst());</span>
+<span class="nc" id="L514">}</span>
+
+
+@Test
+void offerLastTest() {
+<span class="nc" id="L519">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L520">	list.add(1);</span>
+<span class="nc" id="L521">	list.add(2);</span>
+<span class="nc" id="L522">	list.offerLast(3);</span>
+<span class="nc" id="L523">	assertEquals(3, list.getLast());</span>
+<span class="nc" id="L524">}</span>
+
+@Test
+void constructorTest() {
+<span class="nc" id="L528">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L529">	list.add(1);</span>
+<span class="nc" id="L530">	list.add(2);</span>
+<span class="nc" id="L531">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;(list);</span>
+<span class="nc" id="L532">	assertEquals(list.getLast(),list2.getLast());</span>
+<span class="nc" id="L533">}</span>
+@Test
+void indexOutOfBoundsTest() {
+<span class="nc" id="L536">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L537">	list.add(1);</span>
+<span class="nc" id="L538">	list.add(2);</span>
+	try {
+<span class="nc" id="L540">		list.get(-1);</span>
+<span class="nc" id="L541">	}</span>
+<span class="nc" id="L542">	catch(IndexOutOfBoundsException e) {</span>
+<span class="nc" id="L543">		assertTrue(true);</span>
+	}
+<span class="nc" id="L545">} </span>
+
+@Test
+void indexOutOfBoundsTest2() {
+<span class="nc" id="L549">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L550">	list.add(1);</span>
+<span class="nc" id="L551">	list.add(2);</span>
+<span class="nc" id="L552">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+	try {
+<span class="nc" id="L554">		list2.addAll(-1,list);</span>
+		
+<span class="nc" id="L556">	}</span>
+<span class="nc" id="L557">	catch(IndexOutOfBoundsException e) {</span>
+<span class="nc" id="L558">		assertTrue(true);</span>
+	}
+<span class="nc" id="L560">} </span>
+@Test
+void indexOutOfBoundsTest3() {
+<span class="nc" id="L563">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L564">	list.add(1);</span>
+<span class="nc" id="L565">	list.add(2);</span>
+<span class="nc" id="L566">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L567">	list2.add(2);</span>
+	try {
+<span class="nc" id="L569">		list2.addAll(2,list);</span>
+		
+<span class="nc" id="L571">	}</span>
+<span class="nc" id="L572">	catch(IndexOutOfBoundsException e) {</span>
+<span class="nc" id="L573">		assertTrue(true);</span>
+	}
+<span class="nc" id="L575">} </span>
+
+@Test
+void addAllTest2() {
+<span class="nc" id="L579">	LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L580">	list.add(1);</span>
+<span class="nc" id="L581">	list.add(2);</span>
+<span class="nc" id="L582">	LinkedList&lt;Integer&gt; list2 = new LinkedList&lt;Integer&gt;();</span>
+<span class="nc" id="L583">	list2.add(1);</span>
+<span class="nc" id="L584">	list2.add(2);</span>
+<span class="nc" id="L585">	list2.add(3);</span>
+	
+<span class="nc" id="L587">	boolean result = list2.addAll(1,list);</span>
+<span class="nc" id="L588">	assertEquals(true, result);</span>
+<span class="nc" id="L589">}</span>
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Statememt Coverage Asmt 5 (Nov 5, 2022 9:32:04 AM)</div></body></html>
