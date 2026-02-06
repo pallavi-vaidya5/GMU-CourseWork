@@ -1,9 +1,0 @@
-Hello !
-
-My name is Pallavi Vaidya. I am in the MS SWE program at GMU. I am a part time student and not working currently as I have an eight months old baby boy :) However, I do plan to enroll full-time in the coming semesters. I got my Bachelor's degree in Information Technology in India. After graduating, I worked for about 3.5 years as a JAVA developer for a service based company in India. 
-
-As a JAVA developer, I worked on developing a monitoring agent for RabbitMQ server. My team was composed of 2 developers and 2 testers. I was mainly involved in the design and development of the application. I was also responsible for Unit tesing my code changes as well as fixing defects raised by the testing team. I would consider my team's overall test maturity to be 3, as we were able to release the product with minimum customer reported issues and adhering to strict timelines. As I have always been a developer, I mainly worked on testing my own code changes with a few test objectives in mind. So, I would rate my test maturity level to be 2. I think this course will help me understand the formal testing practices better and from the perspective of a professional QA.
-  
-Outside of school and doing routine chores, I enjoy watching Netflix, arranging potlucks, spending time with family and friends.
- 
-Looking forward to work with you all!
